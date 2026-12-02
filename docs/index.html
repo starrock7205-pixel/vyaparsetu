@@ -55,7 +55,7 @@
   .top nav a:hover { color: var(--teal); }
 
   /* ---------- HERO ---------- */
-  .hero { padding: 88px 0 64px; }
+  .hero { position: relative; overflow: hidden; padding: 88px 0 64px; }
   .eyebrow {
     font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase;
     color: var(--amber); font-weight: 700; margin-bottom: 20px;
@@ -224,6 +224,82 @@
   footer p { color: var(--sage); font-size: 0.84rem; }
   footer a { color: var(--teal); text-decoration: none; font-weight: 600; }
 
+  /* ---------- MOTION · ANTIGRAVITY ---------- */
+  .floaters { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .floater {
+    position: absolute; border-radius: 50%; filter: blur(2px); opacity: 0.55;
+    background: radial-gradient(circle at 30% 30%, rgba(27, 110, 98, 0.16), rgba(27, 110, 98, 0.02) 70%);
+  }
+  .floater.f1 { width: 210px; height: 210px; top: 12%; left: 4%; }
+  .floater.f2 { width: 150px; height: 150px; top: 58%; right: 8%; background: radial-gradient(circle at 35% 35%, rgba(181, 101, 29, 0.15), rgba(181, 101, 29, 0.02) 70%); }
+  .floater.f3 { width: 90px; height: 90px; top: 26%; right: 22%; background: radial-gradient(circle at 35% 35%, rgba(21, 34, 27, 0.10), rgba(21, 34, 27, 0.01) 70%); }
+
+  .scroll-hint { margin-top: 32px; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); }
+  .scroll-hint span { display: inline-block; animation: nudge 2.4s ease-in-out infinite; }
+  @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+  /* Native scroll-driven parallax where supported */
+  @supports (animation-timeline: scroll()) {
+    .hero-inner { animation: heroDrift linear both; animation-timeline: scroll(root); animation-range: 0vh 80vh; }
+    @keyframes heroDrift { from { transform: translateY(0); opacity: 1; } to { transform: translateY(54px); opacity: 0.72; } }
+    .floater.f1 { animation: driftA linear both; animation-timeline: scroll(root); }
+    .floater.f2 { animation: driftB linear both; animation-timeline: scroll(root); }
+    .floater.f3 { animation: driftC linear both; animation-timeline: scroll(root); }
+    @keyframes driftA { to { transform: translateY(120px); } }
+    @keyframes driftB { to { transform: translateY(-90px); } }
+    @keyframes driftC { to { transform: translateY(70px); } }
+  }
+
+  /* Passive rAF fallback (JS adds this class only when scroll-timeline is unsupported) */
+  body.js-parallax .hero-inner { transform: translateY(calc(var(--scroll, 0) * 0.055px)); }
+  body.js-parallax .floater.f1 { transform: translateY(calc(var(--scroll, 0) * 0.12px)); }
+  body.js-parallax .floater.f2 { transform: translateY(calc(var(--scroll, 0) * -0.09px)); }
+  body.js-parallax .floater.f3 { transform: translateY(calc(var(--scroll, 0) * 0.07px)); }
+
+  /* Soft reveal on view (hidden only when JS is running) */
+  .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+  .js .reveal.in-view { opacity: 1; transform: none; }
+
+  /* Playful, purposeful micro-interactions */
+  .tab { transform: translateY(0); }
+  .tab:hover { transform: translateY(-1px); }
+  .tab:active { transform: scale(0.97); }
+
+  .step { animation: stepIn .5s cubic-bezier(.2, .7, .2, 1) both; }
+  .steps .step:nth-child(1) { animation-delay: 0ms; }
+  .steps .step:nth-child(2) { animation-delay: 55ms; }
+  .steps .step:nth-child(3) { animation-delay: 110ms; }
+  .steps .step:nth-child(4) { animation-delay: 165ms; }
+  .steps .step:nth-child(5) { animation-delay: 220ms; }
+  @keyframes stepIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  .check { transition: transform .2s ease, background .2s ease; animation: checkIn .4s ease both; }
+  .checks .check:nth-child(1) { animation-delay: 40ms; }
+  .checks .check:nth-child(2) { animation-delay: 85ms; }
+  .checks .check:nth-child(3) { animation-delay: 130ms; }
+  .checks .check:nth-child(4) { animation-delay: 175ms; }
+  .check:hover { transform: translateX(3px); background: var(--card-alt); }
+  .state.pass::before { content: "✓ "; }
+  .state.fail::before { content: "✕ "; }
+  @keyframes checkIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .bubble { animation: bubbleIn .5s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes bubbleIn { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+
+  .chip .dot { animation: breathe 3.2s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(.82); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+    .floaters, .scroll-hint { display: none; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
+
   @media (max-width: 640px) {
     .hero { padding: 60px 0 44px; }
     .panel { padding: 24px; }
@@ -232,6 +308,7 @@
     .top nav a { font-size: 0.8rem; }
   }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
@@ -248,33 +325,41 @@
 
 <main id="top">
   <section class="hero">
+    <div class="floaters" aria-hidden="true">
+      <span class="floater f1"></span>
+      <span class="floater f2"></span>
+      <span class="floater f3"></span>
+    </div>
     <div class="container">
-      <p class="eyebrow">Infer-a-Thon Track 1 · Agentic Businesses in India</p>
-      <h1>VyaparSetu</h1>
-      <p class="tagline">Calm AI for Messy Indian Commerce</p>
-      <p class="lede"><strong>From monsoon chaos to calm order.</strong> VyaparSetu listens to voice notes, Hinglish chats and UPI slips, then moves every business situation through live SIE intelligence, deterministic rules, and human judgment.</p>
-      <div class="pills">
-        <span class="pill"><span class="dot dot-teal"></span>Live SIE Serverless · BAAI/bge-m3 · Gemma-4-31B · GLiNER-Multi-v2.1</span>
-        <span class="pill"><span class="dot dot-ink"></span>Deterministic Rule Guard</span>
-        <span class="pill"><span class="dot dot-amber"></span>Zero-Secret Architecture</span>
-      </div>
-      <div class="cta">
-        <a class="btn btn-teal" href="#cases">Explore the Five Cases</a>
-        <a class="btn btn-line" href="https://github.com/starrock7205-pixel/vyaparsetu" target="_blank" rel="noopener">View Repository</a>
-        <a class="btn btn-line" href="./demo_output.json">Raw Demo Proof</a>
+      <div class="hero-inner">
+        <p class="eyebrow">Infer-a-Thon Track 1 · Agentic Businesses in India</p>
+        <h1>VyaparSetu</h1>
+        <p class="tagline">Calm AI for Messy Indian Commerce</p>
+        <p class="lede"><strong>From monsoon chaos to calm order.</strong> VyaparSetu listens to voice notes, Hinglish chats and UPI slips, then moves every business situation through live SIE intelligence, deterministic rules, and human judgment.</p>
+        <div class="pills">
+          <span class="pill"><span class="dot dot-teal"></span>Live SIE Serverless · BAAI/bge-m3 · Gemma-4-31B · GLiNER-Multi-v2.1</span>
+          <span class="pill"><span class="dot dot-ink"></span>Deterministic Rule Guard</span>
+          <span class="pill"><span class="dot dot-amber"></span>Zero-Secret Architecture</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn-teal" href="#cases">Explore the Five Cases</a>
+          <a class="btn btn-line" href="https://github.com/starrock7205-pixel/vyaparsetu" target="_blank" rel="noopener">View Repository</a>
+          <a class="btn btn-line" href="./demo_output.json">Raw Demo Proof</a>
+        </div>
+        <p class="scroll-hint">Scroll to inspect the proof <span>↓</span></p>
       </div>
     </div>
   </section>
 
   <section class="section" id="cases">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="kicker">Live Proof</p>
         <h2>Five messy inputs. Five calm decisions.</h2>
         <p>Click a case to inspect the raw input, the live SIE call, the deterministic guard, the guarded reply, and the structured JSON proof.</p>
       </div>
 
-      <div class="tabs" id="tabs">
+      <div class="tabs reveal" id="tabs">
         <button class="tab active" data-case="A"><strong>Case A</strong><span>Order Match</span></button>
         <button class="tab" data-case="B"><strong>Case B</strong><span>Clarify, Don't Guess</span></button>
         <button class="tab" data-case="C"><strong>Case C</strong><span>Overdue Hold</span></button>
@@ -288,35 +373,35 @@
 
   <section class="section alt" id="architecture">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="kicker">How It Thinks</p>
         <h2>Live intelligence in. Deterministic trust out.</h2>
         <p>A quiet, four-stage pipeline — with a human gate for anything that carries risk.</p>
       </div>
 
       <div class="flow">
-        <div class="flow-step">
+        <div class="flow-step reveal">
           <div class="flow-num">01</div>
           <div>
             <h3>Multimodal Ingestion</h3>
             <p>WhatsApp voice notes, Hinglish chats, UPI slips, PO references — raw Indian business chaos enters untouched.</p>
           </div>
         </div>
-        <div class="flow-step">
+        <div class="flow-step reveal">
           <div class="flow-num">02</div>
           <div>
             <h3>Live SIE Serverless</h3>
             <p>BAAI/bge-m3 embeddings, google/gemma-4-31B-it generation, urchade/gliner_multi-v2.1 extraction — served live.</p>
           </div>
         </div>
-        <div class="flow-step">
+        <div class="flow-step reveal">
           <div class="flow-num">03</div>
           <div>
             <h3>Deterministic Rule &amp; Clarity Guard</h3>
             <p>Credit limits (R1), overdue checks (R2), ask-before-guess clarity gate, and hold rules. Hard boundaries that never bend.</p>
           </div>
         </div>
-        <div class="flow-step">
+        <div class="flow-step reveal">
           <div class="flow-num">04</div>
           <div>
             <h3>Guarded Execution or Human Gate</h3>
@@ -325,7 +410,7 @@
         </div>
       </div>
 
-      <div class="outcomes">
+      <div class="outcomes reveal">
         <div class="outcome safe">
           <h4>Clear &amp; Safe</h4>
           <p>Guarded outbound reply + structured audit JSON. Nothing leaves without a rule check.</p>
@@ -336,11 +421,11 @@
         </div>
       </div>
 
-      <div class="section-head" style="margin-bottom: 22px;">
+      <div class="section-head reveal" style="margin-bottom: 22px;">
         <p class="kicker">The Difference</p>
         <h2>What existing tools miss</h2>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap reveal">
         <table class="compare">
           <thead>
             <tr><th>Capability</th><th>Generic LLM Chatbot</th><th>Legacy ERP</th><th class="yv">VyaparSetu</th></tr>
@@ -3023,7 +3108,47 @@ async function loadDemo() {
   DATA = DATA || FALLBACK_DATA;
 }
 
+function setupMotion() {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var supportsScrollTimeline = window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()");
+
+  // Soft reveal on view — one-shot, no layout thrash.
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("in-view"); });
+  }
+
+  // Native scroll-timeline does the work when supported; otherwise a passive rAF fallback.
+  if (reduce || supportsScrollTimeline) return;
+  document.body.classList.add("js-parallax");
+
+  var ticking = false;
+  function update() {
+    document.body.style.setProperty("--scroll", String(window.scrollY || window.pageYOffset || 0));
+    ticking = false;
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  update();
+}
+
 document.addEventListener("DOMContentLoaded", function () {
+  setupMotion();
   loadDemo().then(function () {
     document.getElementById("tabs").addEventListener("click", function (e) {
       var tab = e.target.closest(".tab");
