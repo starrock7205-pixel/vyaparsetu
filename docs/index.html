@@ -5,298 +5,363 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VyaparSetu — Calm AI for Messy Indian Commerce</title>
 <meta name="description" content="VyaparSetu: live SIE Serverless intelligence for messy Indian wholesale commerce, guarded by deterministic rules and human approval.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --forest-950: #060f0b;
-    --forest-900: #0a1a12;
-    --forest-850: #0d241a;
-    --forest-800: #10291d;
-    --forest-700: #143524;
-    --emerald: #1e7a5a;
-    --emerald-bright: #2fa87c;
-    --mint: #bfe8d4;
-    --cream: #f7f0e1;
-    --sand: #ece0c8;
-    --gold: #d9a441;
-    --gold-soft: rgba(217, 164, 65, 0.18);
-    --red: #d96c5f;
-    --red-soft: rgba(217, 108, 95, 0.16);
-    --amber: #e0a458;
-    --amber-soft: rgba(224, 164, 88, 0.18);
-    --green: #3fae74;
-    --green-soft: rgba(63, 174, 116, 0.2);
-    --radius: 22px;
-    --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
-    --font-head: Georgia, "Times New Roman", serif;
-    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --paper: #FBF9F5;
+    --card: #FFFFFF;
+    --card-alt: #F3EFE6;
+    --ink: #15221B;
+    --sage: #495E53;
+    --amber: #B5651D;
+    --teal: #1B6E62;
+    --line: rgba(21, 34, 27, 0.10);
+    --line-strong: rgba(21, 34, 27, 0.16);
+    --teal-soft: rgba(27, 110, 98, 0.10);
+    --amber-soft: rgba(181, 101, 29, 0.10);
+    --shadow: 0 22px 60px -38px rgba(21, 34, 27, 0.45);
+    --radius: 20px;
+    --font-head: "Fraunces", Georgia, serif;
+    --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: var(--font-body);
-    color: var(--cream);
+    font-family: var(--font-ui);
+    color: var(--ink);
     background:
-      radial-gradient(1100px 520px at 85% -10%, rgba(46, 168, 112, 0.20), transparent 60%),
-      radial-gradient(900px 480px at -10% 12%, rgba(217, 164, 65, 0.12), transparent 55%),
-      linear-gradient(180deg, var(--forest-950) 0%, var(--forest-900) 34%, var(--forest-850) 68%, var(--forest-950) 100%);
-    background-attachment: fixed;
-    line-height: 1.6;
-    min-height: 100vh;
+      radial-gradient(900px 420px at 88% -6%, rgba(181, 101, 29, 0.07), transparent 62%),
+      radial-gradient(760px 380px at -8% 8%, rgba(27, 110, 98, 0.06), transparent 58%),
+      var(--paper);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
-  section { padding: 84px 0 34px; }
-  .section-head { text-align: center; max-width: 780px; margin: 0 auto 46px; }
-  .section-head h2 { font-family: var(--font-head); font-size: clamp(1.9rem, 4.4vw, 2.7rem); color: var(--cream); margin-bottom: 12px; }
-  .section-head p { color: rgba(247, 240, 225, 0.78); }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 26px; }
 
-  /* HERO */
-  .hero { position: relative; padding: 96px 0 64px; text-align: center; overflow: hidden; }
-  .hero::before {
-    content: ""; position: absolute; inset: -40% -20% auto; height: 640px; pointer-events: none;
-    background:
-      radial-gradient(420px 300px at 18% 30%, rgba(46, 168, 112, 0.22), transparent 70%),
-      radial-gradient(520px 380px at 82% 22%, rgba(217, 164, 65, 0.16), transparent 70%);
-    filter: blur(10px);
+  /* ---------- TOP BAR ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(251, 249, 245, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
   }
-  .hero > .wrap { position: relative; }
+  .top-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-family: var(--font-head); font-size: 1.28rem; font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+  .top nav { display: flex; gap: 22px; align-items: center; }
+  .top nav a { color: var(--sage); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+  .top nav a:hover { color: var(--teal); }
+
+  /* ---------- HERO ---------- */
+  .hero { padding: 88px 0 64px; }
   .eyebrow {
-    display: inline-block; padding: 8px 16px; border-radius: 999px;
-    border: 1px solid rgba(46, 168, 112, 0.45); background: rgba(46, 168, 112, 0.12);
-    color: var(--mint); font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 26px;
+    font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--amber); font-weight: 700; margin-bottom: 20px;
   }
   h1 {
-    font-family: var(--font-head); font-weight: 700;
-    font-size: clamp(3rem, 8vw, 5.4rem); line-height: 1.04; letter-spacing: -0.01em;
-    background: linear-gradient(120deg, #f4ead6 20%, #bfe8d4 55%, #f0d9a8 90%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    margin-bottom: 10px;
+    font-family: var(--font-head); font-weight: 600;
+    font-size: clamp(3.1rem, 8vw, 5.2rem); line-height: 1.02; letter-spacing: -0.02em;
+    color: var(--ink); margin-bottom: 14px;
   }
-  .tagline { font-family: var(--font-head); font-size: clamp(1.25rem, 3vw, 1.7rem); color: var(--sand); font-style: italic; margin-bottom: 18px; }
-  .hero-sub { max-width: 640px; margin: 0 auto 34px; color: rgba(247, 240, 225, 0.82); font-size: 1.05rem; }
-  .pills { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 30px; }
+  .tagline { font-family: var(--font-head); font-style: italic; font-size: clamp(1.25rem, 2.6vw, 1.6rem); color: var(--sage); margin-bottom: 22px; }
+  .lede { max-width: 640px; color: var(--sage); font-size: 1.03rem; margin-bottom: 32px; }
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
   .pill {
-    display: inline-flex; align-items: center; gap: 9px; padding: 10px 18px; border-radius: 999px;
-    font-size: 0.85rem; border: 1px solid rgba(247, 240, 225, 0.18); background: rgba(18, 32, 25, 0.72); color: var(--cream);
+    display: inline-flex; align-items: center; gap: 9px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+    padding: 9px 16px; font-size: 0.8rem; font-weight: 600; color: var(--ink);
+    box-shadow: 0 10px 24px -22px rgba(21, 34, 27, 0.5);
   }
-  .pill .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-  .dot-live { background: var(--green); box-shadow: 0 0 12px rgba(63, 174, 116, 0.9); }
-  .dot-guard { background: var(--emerald-bright); box-shadow: 0 0 12px rgba(47, 168, 124, 0.9); }
-  .dot-lock { background: var(--gold); box-shadow: 0 0 12px rgba(217, 164, 65, 0.9); }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-teal { background: var(--teal); }
+  .dot-amber { background: var(--amber); }
+  .dot-ink { background: var(--ink); }
 
-  .btn { display: inline-block; padding: 13px 26px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.95rem; border: 1px solid transparent; transition: transform .18s ease, box-shadow .18s ease; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-primary { background: linear-gradient(120deg, var(--emerald), #14532d); color: #f2fbf6; box-shadow: 0 14px 34px -14px rgba(31, 122, 90, 0.8); }
-  .btn-ghost { border-color: rgba(247, 240, 225, 0.35); color: var(--cream); background: rgba(18, 32, 25, 0.5); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-size: 0.88rem; font-weight: 700; text-decoration: none; transition: transform .16s ease, box-shadow .16s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-solid { background: var(--ink); color: var(--paper); }
+  .btn-teal { background: var(--teal); color: #fff; box-shadow: 0 16px 32px -18px rgba(27, 110, 98, 0.7); }
+  .btn-line { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
 
-  /* CARDS / FLOW */
-  .card { background: linear-gradient(160deg, rgba(16, 41, 29, 0.82), rgba(12, 21, 18, 0.92)); border: 1px solid rgba(46, 168, 112, 0.22); border-radius: var(--radius); box-shadow: var(--shadow); padding: 30px; }
-  .pipeline { display: flex; flex-direction: column; gap: 0; }
-  .pipe-step { display: grid; grid-template-columns: 54px 1fr; gap: 20px; align-items: start; padding: 22px; border-radius: 18px; border: 1px solid rgba(46, 168, 112, 0.2); background: rgba(6, 15, 11, 0.55); }
-  .pipe-step + .pipe-step { margin-top: 14px; }
-  .pipe-num { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-head); font-size: 1.25rem; color: #06281a; background: linear-gradient(140deg, var(--mint), var(--emerald-bright)); }
-  .pipe-step h3 { font-size: 1.12rem; color: var(--cream); margin-bottom: 6px; font-family: var(--font-head); }
-  .pipe-step p { color: rgba(247, 240, 225, 0.75); font-size: 0.95rem; }
-  .pipe-arrow { text-align: center; color: var(--gold); padding: 4px 0; font-size: 1.2rem; }
+  /* ---------- SECTIONS ---------- */
+  .section { padding: 76px 0 30px; }
+  .section.alt { background: linear-gradient(180deg, rgba(243, 239, 230, 0.55), rgba(251, 249, 245, 0)); }
+  .section-head { max-width: 680px; margin-bottom: 40px; }
+  .kicker { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); font-weight: 700; margin-bottom: 12px; }
+  .section-head h2 { font-family: var(--font-head); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -0.01em; margin-bottom: 10px; }
+  .section-head p { color: var(--sage); font-size: 0.98rem; }
 
-  /* TABS */
-  .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
-  .tab { padding: 12px 20px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(247, 240, 225, 0.2); background: rgba(18, 32, 25, 0.6); color: var(--cream); font-size: 0.92rem; font-weight: 600; transition: all .18s ease; }
-  .tab:hover { border-color: var(--emerald-bright); }
-  .tab.active { background: linear-gradient(120deg, var(--emerald), #14532d); border-color: transparent; color: #f2fbf6; box-shadow: 0 12px 30px -12px rgba(31, 122, 90, 0.9); }
-  .case-panel { display: none; }
-  .case-panel.active { display: block; animation: fadeUp .35s ease; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  /* ---------- TABS ---------- */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .tab {
+    appearance: none; border: none; background: transparent; cursor: pointer;
+    padding: 11px 18px; border-radius: 999px; text-align: left;
+    color: var(--sage); font-family: var(--font-ui); transition: background .16s ease, color .16s ease;
+  }
+  .tab strong { display: block; font-size: 0.88rem; font-weight: 700; color: inherit; }
+  .tab span { display: block; font-size: 0.72rem; font-weight: 500; opacity: 0.8; }
+  .tab:hover { background: var(--card-alt); }
+  .tab.active { background: var(--teal); color: #fff; box-shadow: 0 16px 34px -22px rgba(27, 110, 98, 0.9); }
 
-  .case-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
-  .case-badge { font-family: var(--font-head); font-size: 2rem; color: var(--gold); background: linear-gradient(140deg, rgba(217, 164, 65, 0.22), rgba(217, 164, 65, 0.08)); border: 1px solid rgba(217, 164, 65, 0.45); padding: 6px 22px; border-radius: 18px; }
-  .case-status { padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; background: var(--green-soft); border: 1px solid rgba(63, 174, 116, 0.5); color: #cdeee0; }
-  .case-fallback-flag { padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; background: var(--amber-soft); border: 1px solid rgba(224, 164, 88, 0.5); color: #f6e3c8; }
+  /* ---------- PANEL ---------- */
+  .panel { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 40px; }
 
-  .inspector { display: grid; gap: 16px; }
-  .inspector-step { border: 1px solid rgba(46, 168, 112, 0.2); border-radius: 16px; padding: 20px; background: rgba(6, 15, 11, 0.55); }
-  .inspector-step h4 { color: var(--mint); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; font-family: var(--font-body); font-weight: 700; }
-  .inspector-step > p { color: rgba(247, 240, 225, 0.9); font-size: 0.95rem; }
+  .case-head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px; margin-bottom: 8px; }
+  .case-letter {
+    width: 58px; height: 58px; border-radius: 16px; background: var(--card-alt);
+    display: grid; place-items: center; font-family: var(--font-head); font-size: 1.7rem; color: var(--amber); flex: none;
+  }
+  .case-title { flex: 1 1 260px; }
+  .case-title h3 { font-family: var(--font-head); font-weight: 600; font-size: 1.5rem; line-height: 1.2; margin-bottom: 4px; }
+  .case-title p { color: var(--sage); font-size: 0.85rem; }
+  .case-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
-  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .badge { display: inline-block; padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; border: 1px solid rgba(247, 240, 225, 0.2); color: var(--cream); background: rgba(18, 32, 25, 0.7); }
-  .badge-gold { border-color: rgba(217, 164, 65, 0.55); color: #f0d9a8; background: var(--gold-soft); }
-  .badge-green { border-color: rgba(63, 174, 116, 0.55); color: #cdeee0; background: var(--green-soft); }
-  .badge-amber { border-color: rgba(224, 164, 88, 0.55); color: #f6e3c8; background: var(--amber-soft); }
-  .badge-red { border-color: rgba(217, 108, 95, 0.55); color: #f3cdc7; background: var(--red-soft); }
+  .chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.02em; }
+  .chip.live { background: var(--teal-soft); color: var(--teal); }
+  .chip.fallback { background: var(--amber-soft); color: var(--amber); }
+  .chip.neutral { background: var(--card-alt); color: var(--ink); }
+  .chip .dot { width: 7px; height: 7px; border-radius: 50%; }
 
-  .sie-pill { display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; }
-  .sie-pill.live { background: var(--green-soft); border: 1px solid rgba(63, 174, 116, 0.55); color: #cdeee0; }
-  .sie-pill.fallback { background: var(--amber-soft); border: 1px solid rgba(224, 164, 88, 0.55); color: #f6e3c8; }
+  .steps { margin-top: 8px; }
+  .step { padding: 26px 0; border-top: 1px solid var(--line); }
+  .step:first-child { border-top: none; }
+  .step-label {
+    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 14px;
+  }
+  .step-label b { color: var(--amber); font-weight: 500; }
 
-  .check-row { display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(46, 168, 112, 0.18); margin-bottom: 8px; background: rgba(6, 15, 11, 0.45); font-size: 0.92rem; flex-wrap: wrap; }
-  .check-row .name { font-family: var(--font-mono); font-size: 0.82rem; color: var(--cream); }
-  .check-row .detail { color: rgba(247, 240, 225, 0.72); font-size: 0.82rem; margin-left: auto; text-align: right; }
-  .tick { font-weight: 700; }
-  .tick-pass { color: var(--green); }
-  .tick-fail { color: var(--red); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .badge {
+    display: inline-block; padding: 5px 11px; border-radius: 8px; font-size: 0.74rem; font-weight: 600;
+    background: var(--card-alt); color: var(--ink); font-family: var(--font-ui);
+  }
+  .badge.mono { font-family: var(--font-mono); font-size: 0.7rem; color: var(--sage); }
+  .raw { font-size: 1.02rem; color: var(--ink); max-width: 760px; }
 
-  .bubble { position: relative; max-width: 560px; padding: 16px 20px; border-radius: 20px 20px 6px 20px; background: linear-gradient(140deg, var(--emerald-bright), #14532d); color: #f2fbf6; box-shadow: 0 16px 34px -16px rgba(31, 122, 90, 0.8); font-size: 0.95rem; white-space: pre-wrap; }
-  .bubble.hold { background: linear-gradient(140deg, #d98e3f, #92400e); }
+  .model-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .model-id { font-family: var(--font-mono); font-size: 0.78rem; color: var(--sage); word-break: break-all; }
+  .meta { color: var(--sage); font-size: 0.82rem; margin-top: 10px; }
+  .meta.warn { color: var(--amber); }
 
-  details.json-box { border: 1px solid rgba(46, 168, 112, 0.25); border-radius: 14px; background: rgba(6, 15, 11, 0.7); overflow: hidden; }
-  details.json-box summary { cursor: pointer; padding: 14px 18px; color: var(--mint); font-weight: 700; font-size: 0.92rem; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  details.json-box summary::-webkit-details-marker { display: none; }
-  details.json-box summary::after { content: "▾"; color: var(--gold); }
-  details.json-box[open] summary::after { content: "▴"; }
-  details.json-box .json-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-right: 14px; }
-  .copy-btn { background: rgba(46, 168, 112, 0.16); color: var(--mint); border: 1px solid rgba(46, 168, 112, 0.4); border-radius: 8px; padding: 5px 12px; font-size: 0.75rem; cursor: pointer; font-weight: 700; }
-  pre.json-pre { padding: 18px; overflow: auto; max-height: 420px; font-family: var(--font-mono); font-size: 0.76rem; color: #d7ecdf; background: rgba(4, 10, 8, 0.85); }
+  .checks { display: grid; gap: 8px; max-width: 720px; }
+  .check {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: var(--paper); border-radius: 10px; padding: 11px 15px;
+  }
+  .check .name { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink); }
+  .check .state { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 6px; }
+  .state.pass { background: var(--teal-soft); color: var(--teal); }
+  .state.fail { background: var(--amber-soft); color: var(--amber); }
+  .check .detail { margin-left: auto; color: var(--sage); font-size: 0.8rem; text-align: right; }
 
-  /* COMPARISON TABLE */
-  .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid rgba(46, 168, 112, 0.2); }
-  table.compare { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 560px; }
-  table.compare th, table.compare td { padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(46, 168, 112, 0.16); vertical-align: top; }
-  table.compare th { font-family: var(--font-head); font-size: 1.05rem; color: var(--cream); background: rgba(16, 41, 29, 0.7); }
-  table.compare td { color: rgba(247, 240, 225, 0.82); border-bottom: 1px solid rgba(46, 168, 112, 0.1); }
+  .reply-label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sage); font-weight: 700; margin-bottom: 8px; }
+  .bubble {
+    max-width: 640px; padding: 18px 22px; border-radius: 4px 18px 18px 18px;
+    background: #EAF3F0; color: var(--ink); font-size: 0.97rem; line-height: 1.7; white-space: pre-wrap;
+  }
+  .bubble.hold { background: #F8EEDF; }
+
+  .json-box { background: var(--ink); border-radius: 14px; overflow: hidden; max-width: 860px; }
+  .json-box summary {
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 20px; color: #EDE6D8; font-size: 0.84rem; font-weight: 600;
+  }
+  .json-box summary::-webkit-details-marker { display: none; }
+  .json-box summary::after { content: "+"; font-family: var(--font-mono); color: #B9C8BE; font-size: 1rem; }
+  .json-box[open] summary::after { content: "–"; }
+  .json-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 0 20px 14px; }
+  .json-toolbar .path { font-family: var(--font-mono); font-size: 0.7rem; color: #93A69A; }
+  .copy {
+    border: 1px solid rgba(237, 230, 216, 0.35); background: transparent; color: #EDE6D8;
+    border-radius: 7px; padding: 5px 12px; font-family: var(--font-ui); font-size: 0.72rem; font-weight: 700; cursor: pointer;
+  }
+  .copy:hover { background: rgba(237, 230, 216, 0.1); }
+  .json-pre {
+    margin: 0; padding: 0 20px 20px; max-height: 380px; overflow: auto;
+    font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.65; color: #D9E4DB; white-space: pre;
+  }
+
+  /* ---------- ARCHITECTURE ---------- */
+  .flow { display: grid; gap: 0; margin-bottom: 34px; }
+  .flow-step { display: grid; grid-template-columns: 46px 1fr; gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .flow-step:first-child { border-top: none; }
+  .flow-num {
+    width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--teal-soft); color: var(--teal); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700;
+  }
+  .flow-step h3 { font-family: var(--font-head); font-weight: 600; font-size: 1.18rem; margin-bottom: 3px; }
+  .flow-step p { color: var(--sage); font-size: 0.9rem; }
+
+  .outcomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 54px; }
+  .outcome { background: var(--card); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
+  .outcome h4 { font-family: var(--font-head); font-weight: 600; font-size: 1.1rem; margin-bottom: 4px; }
+  .outcome.safe h4 { color: var(--teal); }
+  .outcome.hold h4 { color: var(--amber); }
+  .outcome p { color: var(--sage); font-size: 0.88rem; }
+
+  /* ---------- TABLE ---------- */
+  .table-wrap { overflow-x: auto; background: var(--card); border-radius: 16px; box-shadow: var(--shadow); }
+  table.compare { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 620px; }
+  table.compare th {
+    text-align: left; padding: 16px 18px; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--sage); font-weight: 700; border-bottom: 1px solid var(--line-strong);
+  }
+  table.compare td { padding: 15px 18px; border-bottom: 1px solid var(--line); color: var(--sage); vertical-align: top; }
+  table.compare td:first-child { color: var(--ink); font-weight: 600; }
   table.compare tr:last-child td { border-bottom: none; }
-  table.compare td.yv { color: var(--mint); font-weight: 600; }
-  table.compare td.erp { color: var(--sand); }
-  table.compare td.chat { color: var(--sand); }
+  table.compare th.yv, table.compare td.yv { background: var(--teal-soft); color: var(--teal); font-weight: 600; }
+  table.compare td.yv { color: var(--teal); }
 
-  /* RUBRIC */
-  .rubric { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-  .rubric-card { border: 1px solid rgba(46, 168, 112, 0.2); border-radius: 16px; padding: 20px; background: rgba(6, 15, 11, 0.55); }
-  .rubric-card h4 { color: var(--gold); font-family: var(--font-head); font-size: 1.15rem; margin-bottom: 6px; }
-  .rubric-card p { color: rgba(247, 240, 225, 0.75); font-size: 0.9rem; }
-
-  footer { padding: 60px 0 40px; text-align: center; color: rgba(247, 240, 225, 0.6); font-size: 0.88rem; }
-  .to-top { display: inline-block; margin-top: 18px; color: var(--emerald-bright); text-decoration: none; font-weight: 700; }
+  /* ---------- FOOTER ---------- */
+  footer { padding: 70px 0 46px; text-align: center; }
+  footer .brand-line { font-family: var(--font-head); font-size: 1.1rem; color: var(--ink); margin-bottom: 6px; }
+  footer p { color: var(--sage); font-size: 0.84rem; }
+  footer a { color: var(--teal); text-decoration: none; font-weight: 600; }
 
   @media (max-width: 640px) {
-    .hero { padding: 64px 0 44px; }
-    .card { padding: 20px; }
-    .bubble { max-width: 100%; }
+    .hero { padding: 60px 0 44px; }
+    .panel { padding: 24px; }
+    .check .detail { margin-left: 0; text-align: left; }
+    .top nav { gap: 14px; }
+    .top nav a { font-size: 0.8rem; }
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Infer-a-Thon Track 1 · Agentic Businesses in India</span>
-    <h1>VyaparSetu</h1>
-    <div class="tagline">Calm AI for Messy Indian Commerce</div>
-    <p class="hero-sub">From monsoon chaos to calm order — live SIE intelligence for Indian wholesale business, guarded by deterministic rules and human judgment.</p>
-    <div class="pills">
-      <span class="pill"><span class="dot dot-live"></span>Live SIE Serverless: BAAI/bge-m3 · Gemma-4-31B · GLiNER-Multi-v2.1</span>
-      <span class="pill"><span class="dot dot-guard"></span>Deterministic Rule Guard</span>
-      <span class="pill"><span class="dot dot-lock"></span>Zero-Secret Architecture</span>
-    </div>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="https://github.com/starrock7205-pixel/vyaparsetu" target="_blank" rel="noopener">GitHub Repository</a>
-      <a class="btn btn-ghost" href="#demo">View Live Demo Proof</a>
-      <a class="btn btn-ghost" href="#architecture">Agent Architecture</a>
-    </div>
+<header class="top">
+  <div class="container top-inner">
+    <a class="brand" href="#top">VyaparSetu</a>
+    <nav>
+      <a href="#cases">Cases</a>
+      <a href="#architecture">Architecture</a>
+      <a href="https://github.com/starrock7205-pixel/vyaparsetu" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
   </div>
 </header>
 
-<main>
-  <section id="demo">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Interactive Scenario Explorer</h2>
-        <p>Five real-world Indian business moments — click a case to inspect the live SIE call, the deterministic guard, the guarded reply, and the structured JSON proof.</p>
+<main id="top">
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Infer-a-Thon Track 1 · Agentic Businesses in India</p>
+      <h1>VyaparSetu</h1>
+      <p class="tagline">Calm AI for Messy Indian Commerce</p>
+      <p class="lede"><strong>From monsoon chaos to calm order.</strong> VyaparSetu listens to voice notes, Hinglish chats and UPI slips, then moves every business situation through live SIE intelligence, deterministic rules, and human judgment.</p>
+      <div class="pills">
+        <span class="pill"><span class="dot dot-teal"></span>Live SIE Serverless · BAAI/bge-m3 · Gemma-4-31B · GLiNER-Multi-v2.1</span>
+        <span class="pill"><span class="dot dot-ink"></span>Deterministic Rule Guard</span>
+        <span class="pill"><span class="dot dot-amber"></span>Zero-Secret Architecture</span>
       </div>
-      <div class="tabs" id="tabs" role="tablist"></div>
-      <div class="card" id="casePanel"><div class="case-panel active" data-id="A" id="casePanel_A"></div></div>
+      <div class="cta">
+        <a class="btn btn-teal" href="#cases">Explore the Five Cases</a>
+        <a class="btn btn-line" href="https://github.com/starrock7205-pixel/vyaparsetu" target="_blank" rel="noopener">View Repository</a>
+        <a class="btn btn-line" href="./demo_output.json">Raw Demo Proof</a>
+      </div>
     </div>
   </section>
 
-  <section id="architecture">
-    <div class="wrap">
+  <section class="section" id="cases">
+    <div class="container">
       <div class="section-head">
-        <h2>Agent Architecture &amp; Judge Rubric</h2>
-        <p>Live intelligence in, deterministic trust out — with a human approval gate for anything that matters.</p>
+        <p class="kicker">Live Proof</p>
+        <h2>Five messy inputs. Five calm decisions.</h2>
+        <p>Click a case to inspect the raw input, the live SIE call, the deterministic guard, the guarded reply, and the structured JSON proof.</p>
       </div>
 
-      <div class="card" style="margin-bottom: 26px;">
-        <div class="pipeline">
-          <div class="pipe-step">
-            <div class="pipe-num">1</div>
-            <div>
-              <h3>Multimodal Ingestion</h3>
-              <p>WhatsApp voice notes, Hinglish chats, UPI slips, PO references — messy real-world Indian business data enters raw.</p>
-            </div>
-          </div>
-          <div class="pipe-arrow">▼</div>
-          <div class="pipe-step">
-            <div class="pipe-num">2</div>
-            <div>
-              <h3>Live SIE Serverless Layer</h3>
-              <p>Embeddings, generation and extraction served by SIE — <strong style="color:#bfe8d4;">BAAI/bge-m3</strong>, <strong style="color:#bfe8d4;">google/gemma-4-31B-it</strong>, <strong style="color:#bfe8d4;">urchade/gliner_multi-v2.1</strong>.</p>
-            </div>
-          </div>
-          <div class="pipe-arrow">▼</div>
-          <div class="pipe-step">
-            <div class="pipe-num">3</div>
-            <div>
-              <h3>Deterministic Rule &amp; Clarity Guard</h3>
-              <p>Credit limits (R1), overdue checks (R2), ask-before-guess clarity gate, and hold rules — hard business boundaries that never bend.</p>
-            </div>
-          </div>
-          <div class="pipe-arrow">▼</div>
-          <div class="pipe-step">
-            <div class="pipe-num">4</div>
-            <div>
-              <h3>Guarded Execution · Human Gate</h3>
-              <p>Clear &amp; safe → guarded outbound reply + structured audit JSON. Unclear / risky → human approval escalation.</p>
-            </div>
-          </div>
-        </div>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-case="A"><strong>Case A</strong><span>Order Match</span></button>
+        <button class="tab" data-case="B"><strong>Case B</strong><span>Clarify, Don't Guess</span></button>
+        <button class="tab" data-case="C"><strong>Case C</strong><span>Overdue Hold</span></button>
+        <button class="tab" data-case="D"><strong>Case D</strong><span>UPI Settlement</span></button>
+        <button class="tab" data-case="E"><strong>Case E</strong><span>Forced Fallback</span></button>
       </div>
 
-      <div class="rubric" style="margin-bottom: 40px;">
-        <div class="rubric-card">
-          <h4>Live SIE Usage</h4>
-          <p>Real model inference per case — embeddings, generation and extraction all served live.</p>
+      <div class="panel" id="caseBody"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="architecture">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">How It Thinks</p>
+        <h2>Live intelligence in. Deterministic trust out.</h2>
+        <p>A quiet, four-stage pipeline — with a human gate for anything that carries risk.</p>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-num">01</div>
+          <div>
+            <h3>Multimodal Ingestion</h3>
+            <p>WhatsApp voice notes, Hinglish chats, UPI slips, PO references — raw Indian business chaos enters untouched.</p>
+          </div>
         </div>
-        <div class="rubric-card">
-          <h4>Deterministic Guard</h4>
-          <p>Rules and clarity gates run on structured facts, not vibes.</p>
+        <div class="flow-step">
+          <div class="flow-num">02</div>
+          <div>
+            <h3>Live SIE Serverless</h3>
+            <p>BAAI/bge-m3 embeddings, google/gemma-4-31B-it generation, urchade/gliner_multi-v2.1 extraction — served live.</p>
+          </div>
         </div>
-        <div class="rubric-card">
-          <h4>Fallback Assurance</h4>
-          <p>Forced timeout path keeps deterministic fallback + escalation.</p>
+        <div class="flow-step">
+          <div class="flow-num">03</div>
+          <div>
+            <h3>Deterministic Rule &amp; Clarity Guard</h3>
+            <p>Credit limits (R1), overdue checks (R2), ask-before-guess clarity gate, and hold rules. Hard boundaries that never bend.</p>
+          </div>
         </div>
-        <div class="rubric-card">
-          <h4>Structured Proof</h4>
-          <p>Every decision ships auditable JSON.</p>
+        <div class="flow-step">
+          <div class="flow-num">04</div>
+          <div>
+            <h3>Guarded Execution or Human Gate</h3>
+            <p>Clear and safe situations flow to a guarded reply with audit JSON. Unclear or risky ones stop for human approval.</p>
+          </div>
         </div>
       </div>
 
-      <div class="card" style="margin-bottom: 40px;">
-        <h3 style="font-family: var(--font-head); color: var(--cream); font-size: 1.5rem; margin-bottom: 18px;">What Existing Tools Miss</h3>
-        <div class="table-wrap">
-          <table class="compare">
-            <thead>
-              <tr><th>Capability</th><th>Generic LLM Chatbot</th><th>Legacy ERP / Static Tools</th><th>VyaparSetu</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Multilingual / multimodal handling</td><td class="chat">Partial</td><td class="erp">None</td><td class="yv">Full — voice, Hinglish, UPI OCR, PO refs</td></tr>
-              <tr><td>Guess-before-verify risk</td><td class="chat">High</td><td class="erp">Low</td><td class="yv">Low — ask-before-guess + rules</td></tr>
-              <tr><td>Credit / overdue enforcement</td><td class="chat">Absent</td><td class="erp">Present</td><td class="yv">Present + live intelligence</td></tr>
-              <tr><td>Timeout / resilience</td><td class="chat">Fails</td><td class="erp">Medium</td><td class="yv">Deterministic fallback</td></tr>
-              <tr><td>Auditability / JSON proof</td><td class="chat">Logs</td><td class="erp">Partial</td><td class="yv">Full structured JSON</td></tr>
-            </tbody>
-          </table>
+      <div class="outcomes">
+        <div class="outcome safe">
+          <h4>Clear &amp; Safe</h4>
+          <p>Guarded outbound reply + structured audit JSON. Nothing leaves without a rule check.</p>
         </div>
+        <div class="outcome hold">
+          <h4>Unclear / Risky</h4>
+          <p>Human approval gate. The agent asks instead of guessing, or holds the action for a person.</p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-bottom: 22px;">
+        <p class="kicker">The Difference</p>
+        <h2>What existing tools miss</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead>
+            <tr><th>Capability</th><th>Generic LLM Chatbot</th><th>Legacy ERP</th><th class="yv">VyaparSetu</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Multilingual / multimodal</td><td>Partial</td><td>None</td><td class="yv">Voice · Hinglish · UPI OCR</td></tr>
+            <tr><td>Guess-before-verify risk</td><td>High</td><td>Low</td><td class="yv">Low — asks first</td></tr>
+            <tr><td>Credit / overdue enforcement</td><td>Absent</td><td>Present</td><td class="yv">Present + live intelligence</td></tr>
+            <tr><td>Timeout resilience</td><td>Fails</td><td>Medium</td><td class="yv">Deterministic fallback</td></tr>
+            <tr><td>Auditability</td><td>Logs</td><td>Partial</td><td class="yv">Full structured JSON</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p>VyaparSetu · Calm AI for Messy Indian Commerce</p>
-    <p>Live SIE Serverless · Deterministic Rule Guard · Structured JSON Proof</p>
-    <a class="to-top" href="#top">Back to top ↑</a>
+  <div class="container">
+    <p class="brand-line">VyaparSetu</p>
+    <p>Calm AI for Messy Indian Commerce · <a href="https://github.com/starrock7205-pixel/vyaparsetu" target="_blank" rel="noopener">GitHub</a> · <a href="./demo_output.json">Demo JSON</a></p>
   </div>
 </footer>
 
@@ -2810,59 +2875,33 @@
 "use strict";
 
 var FALLBACK_DATA = JSON.parse(document.getElementById("fallback-data").textContent);
-var DEMO = null;
-var CURRENT = null;
+var DATA = null;
 
-var CASES = [
-  { id: "A", label: "Case A — Hinglish WhatsApp Order Match", sub: "Messy PO reference → confident match" },
-  { id: "B", label: "Case B — Unclear Voice Note", sub: "Hinglish voice chaos → calm clarifying questions" },
-  { id: "C", label: "Case C — Overdue Rule Hold", sub: "Over-eager dispatch → human approval gate" },
-  { id: "D", label: "Case D — UPI Slip → Settlement", sub: "Telugu + English OCR → verified settlement" },
-  { id: "E", label: "Case E — Forced SIE_TIMEOUT", sub: "Deterministic fallback + human escalation" }
-];
-
-var TAB_LABELS = {
-  A: "Case A — Hinglish WhatsApp Order Match",
-  B: "Case B — Unclear Voice Note",
-  C: "Case C — Overdue Rule Hold",
-  D: "Case D — UPI Slip → Settlement",
-  E: "Case E — Forced SIE_TIMEOUT"
+var NAMES = {
+  A: "Hinglish WhatsApp Order Match",
+  B: "Unclear Voice Note → Clarifying Questions",
+  C: "Overdue Rule Hold → Human Approval Gate",
+  D: "Telugu + English UPI Slip → Invoice Settlement",
+  E: "Forced SIE_TIMEOUT → Deterministic Fallback"
 };
 
-function el(tag, cls, text) {
-  var node = document.createElement(tag);
-  if (cls) node.className = cls;
-  if (text !== undefined && text !== null) node.textContent = text;
-  return node;
-}
+var FORMATS = {
+  whatsapp_text: "WhatsApp text",
+  voice_note: "WhatsApp voice note",
+  upi_note_photo: "UPI note photo"
+};
 
-function badge(cls, text) {
-  var b = el("span", "badge");
-  if (cls) b.className += " " + cls;
-  b.textContent = text;
-  return b;
-}
+var LANGS = {
+  english_hindi: "English + Hindi",
+  hinglish: "Hinglish",
+  english: "English",
+  telugu_english: "Telugu + English"
+};
 
-function renderTabs() {
-  var box = document.getElementById("tabs");
-  box.innerHTML = "";
-  CASES.forEach(function (c) {
-    var btn = el("button", "tab");
-    btn.type = "button";
-    btn.dataset.id = c.id;
-    btn.textContent = c.label;
-    btn.addEventListener("click", function () { activateTab(c.id); });
-    box.appendChild(btn);
-  });
-}
-
-function activateTab(id) {
-  var buttons = document.querySelectorAll("#tabs .tab");
-  buttons.forEach(function (b) { b.classList.toggle("active", b.dataset.id === id); });
-  var panel = document.getElementById("casePanel");
-  var panels = panel.querySelectorAll(".case-panel");
-  panels.forEach(function (p) { p.classList.toggle("active", p.dataset.id === id); });
-  renderCase(id);
+function esc(value) {
+  return String(value === undefined || value === null ? "" : value)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 function modelOf(s) {
@@ -2873,131 +2912,139 @@ function modelOf(s) {
   return null;
 }
 
-function renderCaseHtml(s) {
-  var fb = s.fallback || {};
-  var live = fb.live === true;
-  var isFallback = fb.fallback === true;
-  var model = modelOf(s);
-  var checks = (s.guard && s.guard.checks) || [];
-  var outbound = s.outbound_message || {};
-  var input = s.input || {};
-  var violations = (s.guard && s.guard.violations) || [];
-
-  var checkHtml = "";
+function checksHtml(checks) {
+  if (!checks || !checks.length) return '<p class="meta">No rule checks recorded.</p>';
+  var html = '<div class="checks">';
   checks.forEach(function (c) {
     var ok = c.passed === true;
-    checkHtml += '<div class="check-row">' +
-      '<span class="name">' + c.check + '</span>' +
-      '<span class="tick ' + (ok ? "tick-pass" : "tick-fail") + '">' + (ok ? "PASS" : "FAIL") + '</span>' +
-      (c.detail ? '<span class="detail">' + c.detail + '</span>' : "") +
+    html += '<div class="check">' +
+      '<span class="name">' + esc(c.check) + '</span>' +
+      '<span class="state ' + (ok ? "pass" : "fail") + '">' + (ok ? "PASS" : "FAIL") + '</span>' +
+      (c.detail ? '<span class="detail">' + esc(c.detail) + '</span>' : "") +
       '</div>';
   });
-  if (violations.length) {
-    checkHtml += '<div class="check-row"><span class="name">Escalation</span><span class="tick tick-fail">HUMAN GATE</span></div>';
-  }
-
-  var badgeHtml = '<span class="badges">';
-  badgeHtml += '<span class="badge badge-green">● ' + (live ? "LIVE SIE" : "DETERMINISTIC FALLBACK") + '</span>';
-  badgeHtml += '<span class="badge">Format: ' + (input.input_format || "—") + '</span>';
-  badgeHtml += '<span class="badge">Language: ' + (input.language || "—") + '</span>';
-  badgeHtml += '</span>';
-
-  var jsonText = JSON.stringify(s, null, 2);
-
-  return '' +
-    '<div class="case-head">' +
-      '<div class="case-badge">' + s.case + '</div>' +
-      '<div>' +
-        '<div class="case-status" style="font-size:1.05rem;">Status: ' + s.status + '</div>' +
-        '<div style="color:rgba(247,240,225,0.65);font-size:0.85rem;">VyaparSetu Decision Engine</div>' +
-      '</div>' +
-      (isFallback ? '<span class="case-fallback-flag">⚠ Deterministic Fallback Engaged</span>' : '<span class="case-fallback-flag" style="background:rgba(63,174,116,0.18);border-color:rgba(63,174,116,0.5);color:#cdeee0;">● Live SIE Path</span>') +
-    '</div>' +
-    '<div class="inspector">' +
-      '<div class="inspector-step">' +
-        '<h4>1 · Raw Multimodal / Multilingual Input</h4>' +
-        badgeHtml +
-        '<p>' + (input.raw_input || "") + '</p>' +
-      '</div>' +
-      '<div class="inspector-step">' +
-        '<h4>2 · SIE Model Call</h4>' +
-        (live
-          ? '<div class="sie-pill live"><span class="dot" style="width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block;"></span>LIVE SIE — ' + (model || "unknown") + '</div>'
-          : '<div class="sie-pill fallback"><span style="width:9px;height:9px;border-radius:50%;background:var(--amber);display:inline-block;"></span>DETERMINISTIC FALLBACK — ' + (fb.fallback_reason || "unknown") + '</div>') +
-        '<p>Fallback reason: ' + (fb.fallback_reason || "none") + (fb.error ? ' · Error: ' + JSON.stringify(fb.error) : '') + '</p>' +
-      '</div>' +
-      '<div class="inspector-step">' +
-        '<h4>3 · Deterministic Rule Guard</h4>' +
-        checkHtml +
-      '</div>' +
-      '<div class="inspector-step">' +
-        '<h4>4 · Guarded Outbound Reply</h4>' +
-        '<div class="bubble' + (outbound.hold_required ? ' hold' : '') + '">' + (outbound.text || "") + '</div>' +
-        '<p style="margin-top:10px;color:rgba(247,240,225,0.7);font-size:0.85rem;">Guarded: ' + (outbound.guarded !== false) + ' · Hold required: ' + (outbound.hold_required ? "true" : "false") + ' · Sent: ' + (outbound.sent ? "true" : "false") + '</p>' +
-      '</div>' +
-      '<div class="inspector-step">' +
-        '<h4>5 · Structured JSON Output</h4>' +
-        '<details class="json-box">' +
-          '<summary>View Structured JSON Output</summary>' +
-          '<div class="json-head"><span style="color:rgba(247,240,225,0.65);font-size:0.8rem;">./demo_output.json</span>' +
-            '<button class="copy-btn" data-copy>Copy</button>' +
-          '</div>' +
-          '<pre class="json-pre">' + jsonText + '</pre>' +
-        '</details>' +
-      '</div>' +
-    '</div>'
-  '';
+  html += '</div>';
+  return html;
 }
 
 function renderCase(id) {
   var s = null;
-  (DEMO.scenarios || []).forEach(function (x) { if (String(x.case) === String(id)) s = x; });
-  if (!s) s = (DEMO.scenarios || [])[0];
-  CURRENT = s;
-  var panel = document.getElementById("casePanel");
-  panel.innerHTML = '<div class="case-panel active" data-id="' + s.case + '">' + renderCaseHtml(s) + '</div>';
+  (DATA.scenarios || []).forEach(function (item) { if (String(item.case) === String(id)) s = item; });
+  if (!s) s = (DATA.scenarios || [])[0];
+  if (!s) return;
+
+  var fb = s.fallback || {};
+  var live = fb.live === true;
+  var isFallback = fb.fallback === true;
+  var model = modelOf(s);
+  var input = s.input || {};
+  var guard = s.guard || {};
+  var outbound = s.outbound_message || {};
+  var violations = guard.violations || [];
+
+  var fallbackLine = '';
+  if (isFallback) {
+    fallbackLine = '<p class="meta warn">Reason: ' + esc(fb.fallback_reason || "unknown") +
+      (fb.error ? ' · ' + esc(fb.error.code || "") + ' — ' + esc(fb.error.message || "") : '') + '</p>';
+  }
+
+  var html = '' +
+    '<div class="case-head">' +
+      '<div class="case-letter">' + esc(s.case) + '</div>' +
+      '<div class="case-title">' +
+        '<h3>' + esc(NAMES[s.case] || ("Case " + s.case)) + '</h3>' +
+        '<p>status: <strong>' + esc(s.status) + '</strong></p>' +
+      '</div>' +
+      '<div class="case-chips">' +
+        '<span class="chip ' + (live ? "live" : "fallback") + '"><span class="dot" style="background:' + (live ? "var(--teal)" : "var(--amber)") + '"></span>' +
+          (live ? "LIVE SIE" : "FALLBACK") + '</span>' +
+        (violations.length ? '<span class="chip fallback">HUMAN GATE</span>' : "") +
+      '</div>' +
+    '</div>' +
+
+    '<div class="steps">' +
+      '<div class="step">' +
+        '<p class="step-label"><b>01</b> · Raw input</p>' +
+        '<div class="badges">' +
+          '<span class="badge">' + esc(FORMATS[input.input_format] || input.input_format || "—") + '</span>' +
+          '<span class="badge">' + esc(LANGS[input.language] || input.language || "—") + '</span>' +
+          '<span class="badge mono">' + esc(input.input_format || "") + '</span>' +
+        '</div>' +
+        '<p class="raw">' + esc(input.raw_input || "") + '</p>' +
+      '</div>' +
+
+      '<div class="step">' +
+        '<p class="step-label"><b>02</b> · SIE model call</p>' +
+        '<div class="model-line">' +
+          '<span class="chip ' + (live ? "live" : "fallback") + '"><span class="dot" style="background:' + (live ? "var(--teal)" : "var(--amber)") + '"></span>' +
+            (live ? "LIVE SIE" : "DETERMINISTIC FALLBACK") + '</span>' +
+          '<span class="model-id">' + esc(model || (isFallback ? (fb.fallback_reason || "fallback") : "model unavailable")) + '</span>' +
+        '</div>' +
+        fallbackLine +
+      '</div>' +
+
+      '<div class="step">' +
+        '<p class="step-label"><b>03</b> · Deterministic rule guard</p>' +
+        checksHtml(guard.checks) +
+        (violations.length ? '<p class="meta warn">Violations: ' + esc(violations.join(", ")) + ' · commit blocked: ' + esc(guard.commit_blocked) + '</p>' : '') +
+      '</div>' +
+
+      '<div class="step">' +
+        '<p class="step-label"><b>04</b> · Guarded outbound reply</p>' +
+        '<p class="reply-label">' + (outbound.hold_required ? "Hold message" : "Reply") + '</p>' +
+        '<div class="bubble' + (outbound.hold_required ? " hold" : "") + '">' + esc(outbound.text || "") + '</div>' +
+        '<p class="meta">guarded: ' + esc(outbound.guarded !== false) + ' · hold required: ' + esc(!!outbound.hold_required) + ' · sent: ' + esc(!!outbound.sent) + '</p>' +
+      '</div>' +
+
+      '<div class="step">' +
+        '<p class="step-label"><b>05</b> · Structured JSON</p>' +
+        '<details class="json-box">' +
+          '<summary>View structured output</summary>' +
+          '<div class="json-toolbar"><span class="path">./demo_output.json</span><button class="copy" type="button" data-copy>Copy JSON</button></div>' +
+          '<pre class="json-pre">' + esc(JSON.stringify(s, null, 2)) + '</pre>' +
+        '</details>' +
+      '</div>' +
+    '</div>';
+
+  document.getElementById("caseBody").innerHTML = html;
 }
 
-function activateTab(id) {
-  var buttons = document.querySelectorAll("#tabs .tab");
-  buttons.forEach(function (b) { b.classList.toggle("active", b.dataset.id === id); });
+function activate(id) {
+  var tabs = document.querySelectorAll("#tabs .tab");
+  tabs.forEach(function (t) { t.classList.toggle("active", t.dataset.case === id); });
   renderCase(id);
 }
 
-function init() {
-  renderTabs();
-  var first = CASES[0].id;
-  document.getElementById("tabs").addEventListener("click", function (e) {
-    var btn = e.target.closest(".tab");
-    if (btn) activateTab(btn.dataset.id);
-  });
-  renderCase(first);
+async function loadDemo() {
+  try {
+    var res = await fetch("./demo_output.json");
+    if (res.ok) { DATA = await res.json(); }
+  } catch (err) { /* file:// or offline: use embedded copy */ }
+  DATA = DATA || FALLBACK_DATA;
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  var panel = document.getElementById("casePanel");
-  panel.addEventListener("click", function (e) {
-    var btn = e.target.closest(".copy-btn");
-    if (!btn) return;
-    var pre = panel.querySelector("pre.json-pre");
-    if (!pre) return;
-    var text = pre.textContent;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(function () { btn.textContent = "Copied!"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); });
-      return;
-    }
-    btn.textContent = "Copy";
+  loadDemo().then(function () {
+    document.getElementById("tabs").addEventListener("click", function (e) {
+      var tab = e.target.closest(".tab");
+      if (tab) activate(tab.dataset.case);
+    });
+    document.getElementById("caseBody").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-copy]");
+      if (!btn) return;
+      var box = btn.closest(".json-box");
+      var pre = box ? box.querySelector(".json-pre") : null;
+      if (!pre) return;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(pre.textContent).then(function () {
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = "Copy JSON"; }, 1400);
+        });
+      }
+    });
+    activate("A");
   });
-  loadDemo().then(function () { init(); });
 });
-
-async function loadDemo() {
-  try {
-    var r = await fetch("./demo_output.json");
-    if (r.ok) { DEMO = await r.json(); }
-  } catch (e) { /* fall back to embedded */ }
-  DEMO = DEMO || FALLBACK_DATA;
-}
 </script>
 </body>
 </html>
